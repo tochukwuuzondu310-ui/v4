@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FUTO E-Learn | Course Materials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #1a5c2a; --green-main: #217a38; --green-mid: #2e9e4f; --green-light: #4cc470;
+      --green-pale: #e8f5ec; --green-pale2: #f2faf5; --gold: #c9a94b; --gold-light: #f0d98a;
+      --white: #ffffff; --off-white: #f6f9f7; --text-dark: #0f2218; --text-muted: #5a7a63;
+      --border: #d0e6d8; --sidebar-w: 260px;
+    }
+    html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text-dark); }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: var(--sidebar-w); min-height: 100vh; background: var(--green-dark); display: flex; flex-direction: column; position: fixed; left: 0; top: 0; bottom: 0; z-index: 100; }
+    .sidebar-logo { padding: 28px 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .sidebar-logo .logo-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--white); }
+    .sidebar-logo .logo-name span { color: var(--gold-light); }
+    .sidebar-logo .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .sidebar-nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+    .nav-section-label { padding: 12px 24px 6px; font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 24px; color: rgba(255,255,255,0.72); font-size: 0.88rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.18s, color 0.18s; border-left: 3px solid transparent; }
+    .nav-item .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: var(--white); }
+    .nav-item.active { background: rgba(255,255,255,0.1); color: var(--white); border-left-color: var(--gold-light); font-weight: 600; }
+    .sidebar-footer { padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .user-badge { display: flex; align-items: center; gap: 12px; }
+    .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--green-mid); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--white); font-size: 0.9rem; }
+    .user-info .name { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+    .user-info .level { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+    .logout-btn { background: none; border: none; color: rgba(255,255,255,0.45); cursor: pointer; font-size: 1.1rem; margin-left: auto; }
+    .logout-btn:hover { color: #ff7070; }
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+    .topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 36px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 8px rgba(0,0,0,0.05); }
+    .topbar-left h2 { font-size: 1.1rem; font-weight: 700; }
+    .topbar-left p { font-size: 0.78rem; color: var(--text-muted); }
+    .content { padding: 32px 36px; flex: 1; }
+
+    /* COURSE SELECTOR */
+    .course-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .ctab { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+    .ctab.active { background: var(--green-main); border-color: var(--green-main); color: var(--white); }
+    .ctab:hover:not(.active) { background: var(--green-pale); border-color: var(--green-mid); color: var(--green-main); }
+
+    /* TWO COL */
+    .mat-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+    .section-card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+    .section-header { padding: 20px 24px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .section-header h3 { font-size: 1rem; font-weight: 700; }
+
+    .mat-list { padding: 8px 0; }
+    .mat-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px 24px;
+      border-bottom: 1px solid var(--border); transition: background 0.15s; cursor: pointer;
+    }
+    .mat-item:last-child { border-bottom: none; }
+    .mat-item:hover { background: var(--green-pale2); }
+    .mat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .mat-pdf { background: #ffeeee; }
+    .mat-vid { background: #eef3ff; }
+    .mat-ppt { background: #fff4ee; }
+    .mat-zip { background: #f3f3ff; }
+    .mat-info { flex: 1; }
+    .mat-title { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+    .mat-meta { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+    .mat-size { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+    .btn-dl {
+      padding: 7px 14px; background: var(--green-pale); color: var(--green-main); border: 1px solid var(--green-mid);
+      border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-dl:hover { background: var(--green-main); color: var(--white); }
+
+    /* VIDEO LIST */
+    .vid-card { display: flex; gap: 14px; padding: 14px 24px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+    .vid-card:last-child { border-bottom: none; }
+    .vid-card:hover { background: var(--green-pale2); }
+    .vid-thumb { width: 80px; height: 54px; border-radius: 8px; background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; position: relative; }
+    .play-badge { position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.6rem; padding: 2px 5px; border-radius: 4px; }
+    .vid-info .v-title { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+    .vid-info .v-meta { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
+
+    @media (max-width: 900px) { .mat-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .sidebar { display: none; } .main { margin-left: 0; } .content { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-name">FUTO <span>E-Learn</span></div>
+      <div class="logo-sub">Federal University of Technology, Owerri</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+      <a href="courses.html" class="nav-item"><span class="nav-icon">📚</span> My Courses</a>
+      <a href="materials.html" class="nav-item active"><span class="nav-icon">📁</span> Course Materials</a>
+      <a href="assignments.html" class="nav-item"><span class="nav-icon">📝</span> Assignments</a>
+      <div class="nav-section-label">Learning</div>
+      <a href="#" class="nav-item"><span class="nav-icon">🎥</span> Video Lectures</a>
+      <a href="#" class="nav-item"><span class="nav-icon">📊</span> Results & Grades</a>
+      <a href="#" class="nav-item"><span class="nav-icon">💬</span> Discussion Forum</a>
+      <a href="#" class="nav-item"><span class="nav-icon">📅</span> Timetable</a>
+      <div class="nav-section-label">Resources</div>
+      <a href="#" class="nav-item"><span class="nav-icon">🔬</span> E-Library</a>
+      <a href="https://portal.futo.edu.ng/" target="_blank" class="nav-item"><span class="nav-icon">🔗</span> Student Portal</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-badge">
+        <div class="user-avatar">SC</div>
+        <div class="user-info"><div class="name">Student</div><div class="level">400L · Computer Science</div></div>
+        <button class="logout-btn" onclick="window.location.href='login.html'">⎋</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h2>Course Materials</h2>
+        <p>Lecture notes, slides, videos &amp; resources</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="course-tabs">
+        <button class="ctab active">CSC 401 – Algorithms</button>
+        <button class="ctab">CSC 403 – Networks</button>
+        <button class="ctab">CSC 405 – Database</button>
+        <button class="ctab">CSC 407 – AI</button>
+        <button class="ctab">CSC 409 – Mobile Dev</button>
+        <button class="ctab">CSC 411 – Cybersecurity</button>
+        <button class="ctab">CSC 413 – Cloud</button>
+      </div>
+
+      <div class="mat-layout">
+
+        <!-- LEFT: FILES -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3>📁 Lecture Notes & Files</h3>
+            <span style="font-size:0.78rem;color:var(--text-muted);">CSC 401 — 14 files</span>
+          </div>
+          <div class="mat-list">
+            <div class="mat-item">
+              <div class="mat-icon mat-pdf">📄</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 1-2: Introduction to Algorithm Complexity</div>
+                <div class="mat-meta">PDF · Uploaded: 15 Jan 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">2.4 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-ppt">📊</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 3: Divide and Conquer Algorithms</div>
+                <div class="mat-meta">PPTX · Uploaded: 22 Jan 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">5.1 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-pdf">📄</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 4-5: Dynamic Programming</div>
+                <div class="mat-meta">PDF · Uploaded: 5 Feb 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">3.2 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-pdf">📄</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 6: Greedy Algorithms</div>
+                <div class="mat-meta">PDF · Uploaded: 19 Feb 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">1.8 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-pdf">📄</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 7-8: Graph Algorithms (BFS, DFS, Dijkstra)</div>
+                <div class="mat-meta">PDF · Uploaded: 5 Mar 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">4.6 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-ppt">📊</div>
+              <div class="mat-info">
+                <div class="mat-title">Week 9: NP-Completeness</div>
+                <div class="mat-meta">PPTX · Uploaded: 18 Mar 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">3.7 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-zip">🗜️</div>
+              <div class="mat-info">
+                <div class="mat-title">Code Samples & Practice Problems</div>
+                <div class="mat-meta">ZIP · Uploaded: 24 Mar 2025 · Dr. Okeke</div>
+              </div>
+              <div class="mat-size">8.3 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+            <div class="mat-item">
+              <div class="mat-icon mat-pdf">📄</div>
+              <div class="mat-info">
+                <div class="mat-title">Past Exam Questions (2020–2024)</div>
+                <div class="mat-meta">PDF · Uploaded: 1 Apr 2025 · Dept. of CS</div>
+              </div>
+              <div class="mat-size">1.2 MB</div>
+              <button class="btn-dl">⬇ Download</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: VIDEOS & INFO -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div class="section-card">
+            <div class="section-header">
+              <h3>🎥 Video Lectures</h3>
+              <a href="#" style="font-size:0.8rem;color:var(--green-mid);text-decoration:none;font-weight:600;">All →</a>
+            </div>
+            <div>
+              <div class="vid-card">
+                <div class="vid-thumb">🎬<span class="play-badge">▶ 52min</span></div>
+                <div class="vid-info">
+                  <div class="v-title">Lecture 1: Big-O Notation Explained</div>
+                  <div class="v-meta">Dr. Okeke · Jan 15</div>
+                </div>
+              </div>
+              <div class="vid-card">
+                <div class="vid-thumb">🎬<span class="play-badge">▶ 48min</span></div>
+                <div class="vid-info">
+                  <div class="v-title">Lecture 3: Divide & Conquer Deep Dive</div>
+                  <div class="v-meta">Dr. Okeke · Jan 22</div>
+                </div>
+              </div>
+              <div class="vid-card">
+                <div class="vid-thumb">🎬<span class="play-badge">▶ 61min</span></div>
+                <div class="vid-info">
+                  <div class="v-title">Lecture 5: Dynamic Programming Part 2</div>
+                  <div class="v-meta">Dr. Okeke · Feb 12</div>
+                </div>
+              </div>
+              <div class="vid-card">
+                <div class="vid-thumb">🎬<span class="play-badge">▶ 44min</span></div>
+                <div class="vid-info">
+                  <div class="v-title">Lecture 7: Graph Traversal Algorithms</div>
+                  <div class="v-meta">Dr. Okeke · Mar 5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><h3>ℹ️ Course Info</h3></div>
+            <div style="padding:20px 24px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Course Code</span><span style="font-weight:700;">CSC 401</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Units</span><span style="font-weight:700;">4</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Lecturer</span><span style="font-weight:700;">Dr. E. Okeke</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Lectures/wk</span><span style="font-weight:700;">Tue & Thu 8am</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Venue</span><span style="font-weight:700;">LT1</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span style="color:var(--text-muted);font-weight:500;">Your Progress</span><span style="font-weight:700;color:var(--green-main);">80%</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.ctab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

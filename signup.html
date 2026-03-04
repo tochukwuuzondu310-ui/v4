@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FUTO E-Learn | Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #1a5c2a;
+      --green-main: #217a38;
+      --green-mid: #2e9e4f;
+      --green-light: #4cc470;
+      --green-pale: #e8f5ec;
+      --gold: #c9a94b;
+      --gold-light: #f0d98a;
+      --white: #ffffff;
+      --off-white: #f7faf8;
+      --text-dark: #0f2218;
+      --text-muted: #5a7a63;
+      --border: #d0e6d8;
+      --error: #c0392b;
+      --error-bg: #ffeaea;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+    }
+
+    .page-wrap {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      width: 380px;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-main) 55%, var(--green-mid) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 44px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.045);
+    }
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -70px; left: -70px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .brand-block { text-align: center; position: relative; z-index: 1; }
+
+    .futo-emblem {
+      width: 84px; height: 84px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 22px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+    }
+    .futo-emblem svg { width: 56px; height: 56px; }
+
+    .brand-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem; font-weight: 900;
+      color: var(--white); line-height: 1.1;
+    }
+    .brand-block h1 span { color: var(--gold-light); }
+    .brand-block p {
+      margin-top: 12px;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.88rem; line-height: 1.65;
+    }
+
+    /* Steps indicator */
+    .steps-block {
+      margin-top: 48px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .steps-block h4 {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      margin-bottom: 18px;
+    }
+    .step-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-circle {
+      width: 30px; height: 30px; min-width: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700;
+      transition: background 0.3s, color 0.3s;
+    }
+    .step-circle.done { background: var(--gold-light); color: var(--green-dark); }
+    .step-circle.active { background: var(--white); color: var(--green-main); }
+    .step-circle.pending { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.5); }
+    .step-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+    .step-label.active-label { color: var(--white); font-weight: 700; }
+    .step-connector { width: 2px; height: 14px; background: rgba(255,255,255,0.15); margin-left: 14px; margin-bottom: 0; }
+
+    /* Portal link */
+    .portal-cta {
+      margin-top: 44px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+      position: relative; z-index: 1;
+      width: 100%;
+    }
+    .portal-cta p { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+    .portal-cta a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-light); color: var(--green-dark);
+      padding: 9px 18px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .portal-cta a:hover { opacity: 0.88; }
+
+    /* ── RIGHT PANEL / FORM AREA ── */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 40px;
+      overflow-y: auto;
+    }
+
+    .form-shell { width: 100%; max-width: 560px; }
+
+    /* Progress bar */
+    .progress-strip {
+      display: flex; gap: 6px; margin-bottom: 36px;
+    }
+    .prog-seg {
+      flex: 1; height: 4px; border-radius: 4px;
+      background: var(--border);
+      transition: background 0.4s;
+    }
+    .prog-seg.filled { background: var(--green-main); }
+    .prog-seg.active-seg { background: var(--green-light); }
+
+    /* Step panels */
+    .step-panel { display: none; animation: fadeSlide 0.3s ease; }
+    .step-panel.visible { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-heading { margin-bottom: 28px; }
+    .step-heading .step-tag {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--green-mid);
+      margin-bottom: 6px;
+    }
+    .step-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem; font-weight: 700;
+      color: var(--text-dark); line-height: 1.2;
+    }
+    .step-heading p {
+      font-size: 0.88rem; color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Form elements */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 7px;
+      letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 0.93rem; font-family: 'DM Sans', sans-serif;
+      background: var(--off-white); color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(46,158,79,0.12);
+      background: var(--white);
+    }
+    .form-group input.invalid { border-color: var(--error); box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
+    .form-group input::placeholder { color: #aac4b0; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾'; position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%); color: var(--text-muted);
+      pointer-events: none; font-size: 0.9rem;
+    }
+
+    .field-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; }
+    .field-error { font-size: 0.75rem; color: var(--error); margin-top: 5px; display: none; }
+
+    /* Password strength */
+    .pw-strength-bar { display: flex; gap: 4px; margin-top: 8px; }
+    .pw-seg { flex: 1; height: 3px; border-radius: 3px; background: var(--border); transition: background 0.3s; }
+    .pw-label { font-size: 0.73rem; color: var(--text-muted); margin-top: 5px; }
+
+    /* Terms */
+    .terms-block {
+      background: var(--green-pale);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .terms-block .terms-text {
+      font-size: 0.82rem; color: var(--text-muted);
+      line-height: 1.6; max-height: 120px; overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 6px;
+    }
+    .terms-block .terms-text::-webkit-scrollbar { width: 4px; }
+    .terms-block .terms-text::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 4px; }
+
+    .checkbox-row {
+      display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] { display: none; }
+    .custom-check {
+      width: 20px; height: 20px; min-width: 20px;
+      border: 2px solid var(--green-mid); border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; margin-top: 1px;
+    }
+    .checkbox-row input:checked + .custom-check { background: var(--green-main); border-color: var(--green-main); }
+    .custom-check::after { content: '✓'; color: var(--white); font-size: 0.75rem; display: none; font-weight: 700; }
+    .checkbox-row input:checked + .custom-check::after { display: block; }
+    .check-label { font-size: 0.83rem; color: var(--text-dark); line-height: 1.5; }
+    .check-label a { color: var(--green-main); font-weight: 600; text-decoration: none; }
+
+    /* OTP / Verification */
+    .otp-wrap {
+      display: flex; gap: 12px; justify-content: center; margin: 28px 0;
+    }
+    .otp-box {
+      width: 56px; height: 64px;
+      border: 2px solid var(--border); border-radius: 12px;
+      font-size: 1.6rem; font-weight: 700; text-align: center;
+      font-family: 'Playfair Display', serif;
+      background: var(--off-white); color: var(--text-dark);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .otp-box:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(46,158,79,0.15); background: var(--white); }
+    .otp-box.filled { border-color: var(--green-main); background: var(--green-pale); }
+
+    .verify-notice {
+      background: var(--green-pale);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .verify-notice .v-icon { font-size: 2rem; margin-bottom: 8px; }
+    .verify-notice h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .verify-notice p { font-size: 0.83rem; color: var(--text-muted); }
+    .verify-notice .email-highlight { color: var(--green-main); font-weight: 600; }
+
+    .resend-row { text-align: center; margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); }
+    .resend-row a { color: var(--green-mid); font-weight: 600; cursor: pointer; text-decoration: none; }
+    .resend-row a:hover { text-decoration: underline; }
+
+    /* Success screen */
+    .success-screen { text-align: center; padding: 20px 0; }
+    .success-screen .s-icon {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; margin: 0 auto 24px;
+      animation: popIn 0.5s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .success-screen p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; max-width: 380px; margin: 0 auto 32px; }
+
+    /* Buttons */
+    .btn-next {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+      color: var(--white); border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(33,122,56,0.28);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33,122,56,0.32); }
+    .btn-next:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-back {
+      width: 100%; padding: 13px;
+      background: transparent; color: var(--text-muted);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 0.92rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: background 0.2s, color 0.2s;
+      margin-top: 12px;
+    }
+    .btn-back:hover { background: var(--green-pale); color: var(--green-main); border-color: var(--green-mid); }
+
+    .btn-row { display: flex; gap: 12px; }
+    .btn-row .btn-back { margin-top: 0; }
+
+    .already-have {
+      text-align: center; margin-top: 24px;
+      font-size: 0.83rem; color: var(--text-muted);
+    }
+    .already-have a { color: var(--green-main); font-weight: 600; text-decoration: none; }
+
+    .error-banner {
+      background: var(--error-bg); color: var(--error);
+      padding: 10px 14px; border-radius: 8px; font-size: 0.85rem;
+      margin-bottom: 16px; display: none;
+      border-left: 3px solid var(--error);
+    }
+
+    @media (max-width: 860px) { .left-panel { display: none; } }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } .right-panel { padding: 36px 20px; } }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <div class="left-panel">
+    <div class="brand-block">
+      <div class="futo-emblem">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="#217a38" stroke-width="2.5"/>
+          <circle cx="30" cy="30" r="10" fill="#217a38"/>
+          <rect x="27" y="4" width="6" height="10" rx="3" fill="#217a38"/>
+          <rect x="27" y="46" width="6" height="10" rx="3" fill="#217a38"/>
+          <rect x="4" y="27" width="10" height="6" rx="3" fill="#217a38"/>
+          <rect x="46" y="27" width="10" height="6" rx="3" fill="#217a38"/>
+          <rect x="10" y="10" width="6" height="10" rx="3" fill="#217a38" transform="rotate(45 10 10)"/>
+          <rect x="44" y="44" width="6" height="10" rx="3" fill="#217a38" transform="rotate(45 44 44)"/>
+          <rect x="44" y="10" width="6" height="10" rx="3" fill="#217a38" transform="rotate(-45 44 10)"/>
+          <rect x="10" y="44" width="6" height="10" rx="3" fill="#217a38" transform="rotate(-45 10 44)"/>
+        </svg>
+      </div>
+      <h1>FUTO<br/><span>E-Learn</span></h1>
+      <p>Create your account to access the Federal University of Technology, Owerri's digital learning platform.</p>
+    </div>
+
+    <div class="steps-block">
+      <h4>Registration Steps</h4>
+      <div class="step-row">
+        <div class="step-circle active" id="sc1">1</div>
+        <span class="step-label active-label" id="sl1">Personal Information</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-row">
+        <div class="step-circle pending" id="sc2">2</div>
+        <span class="step-label" id="sl2">Academic Details</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-row">
+        <div class="step-circle pending" id="sc3">3</div>
+        <span class="step-label" id="sl3">Security & Password</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-row">
+        <div class="step-circle pending" id="sc4">4</div>
+        <span class="step-label" id="sl4">Email Verification</span>
+      </div>
+    </div>
+
+    <div class="portal-cta">
+      <p>Already registered on the FUTO Student Portal? Verify your details there first.</p>
+      <a href="https://portal.futo.edu.ng/" target="_blank">🔗 Open Student Portal</a>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right-panel">
+    <div class="form-shell">
+
+      <!-- Progress bar -->
+      <div class="progress-strip">
+        <div class="prog-seg active-seg" id="ps1"></div>
+        <div class="prog-seg" id="ps2"></div>
+        <div class="prog-seg" id="ps3"></div>
+        <div class="prog-seg" id="ps4"></div>
+      </div>
+
+      <!-- ── STEP 1: Personal Info ── -->
+      <div class="step-panel visible" id="step1">
+        <div class="step-heading">
+          <div class="step-tag">Step 1 of 4</div>
+          <h2>Personal Information</h2>
+          <p>Enter your basic personal details to get started.</p>
+        </div>
+
+        <div class="error-banner" id="err1"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="e.g. Chukwuemeka"/>
+            <div class="field-error" id="fe-firstName">Please enter your first name.</div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="e.g. Okafor"/>
+            <div class="field-error" id="fe-lastName">Please enter your last name.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="e.g. chukwuemeka@futo.edu.ng"/>
+          <div class="field-hint">Use your FUTO or personal email address.</div>
+          <div class="field-error" id="fe-email">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 08012345678"/>
+          <div class="field-error" id="fe-phone">Please enter a valid Nigerian phone number.</div>
+        </div>
+
+        <button class="btn-next" onclick="goStep(2)">Continue →</button>
+        <div class="already-have">Already have an account? <a href="login.html">Sign in</a></div>
+      </div>
+
+      <!-- ── STEP 2: Academic Details ── -->
+      <div class="step-panel" id="step2">
+        <div class="step-heading">
+          <div class="step-tag">Step 2 of 4</div>
+          <h2>Academic Details</h2>
+          <p>Enter your FUTO matric number and programme information.</p>
+        </div>
+
+        <div class="error-banner" id="err2"></div>
+
+        <div class="form-group">
+          <label>Matric Number</label>
+          <input type="text" id="matric" placeholder="e.g. FUT/CS/400/2021/0001"/>
+          <div class="field-hint">Enter exactly as it appears on your FUTO ID card.</div>
+          <div class="field-error" id="fe-matric">Please enter your matric number.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Faculty</label>
+            <div class="select-wrap">
+              <select id="faculty" onchange="populateDepts()">
+                <option value="">— Select Faculty —</option>
+                <option value="scs">School of Computing Sciences</option>
+                <option value="set">School of Engineering Technology</option>
+                <option value="sst">School of Science</option>
+                <option value="smgt">School of Management Tech.</option>
+                <option value="sag">School of Agriculture</option>
+                <option value="shst">School of Health Tech.</option>
+                <option value="senv">School of Environmental Tech.</option>
+              </select>
+            </div>
+            <div class="field-error" id="fe-faculty">Please select your faculty.</div>
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <div class="select-wrap">
+              <select id="dept">
+                <option value="">— Select Department —</option>
+              </select>
+            </div>
+            <div class="field-error" id="fe-dept">Please select your department.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Current Level</label>
+            <div class="select-wrap">
+              <select id="level">
+                <option value="">— Level —</option>
+                <option>100L</option>
+                <option>200L</option>
+                <option>300L</option>
+                <option selected>400L</option>
+                <option>500L</option>
+                <option>600L</option>
+              </select>
+            </div>
+            <div class="field-error" id="fe-level">Please select your level.</div>
+          </div>
+          <div class="form-group">
+            <label>Session</label>
+            <div class="select-wrap">
+              <select id="session">
+                <option value="">— Session —</option>
+                <option>2024/2025</option>
+                <option>2023/2024</option>
+                <option>2022/2023</option>
+                <option>2021/2022</option>
+              </select>
+            </div>
+            <div class="field-error" id="fe-session">Please select your session.</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" onclick="goStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Password ── -->
+      <div class="step-panel" id="step3">
+        <div class="step-heading">
+          <div class="step-tag">Step 3 of 4</div>
+          <h2>Security & Password</h2>
+          <p>Create a strong password to protect your account.</p>
+        </div>
+
+        <div class="error-banner" id="err3"></div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Create a strong password" oninput="checkStrength()"/>
+          <div class="pw-strength-bar">
+            <div class="pw-seg" id="pw1"></div>
+            <div class="pw-seg" id="pw2"></div>
+            <div class="pw-seg" id="pw3"></div>
+            <div class="pw-seg" id="pw4"></div>
+          </div>
+          <div class="pw-label" id="pwLabel">Enter a password</div>
+          <div class="field-error" id="fe-password">Password must be at least 8 characters.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPw" placeholder="Re-enter your password"/>
+          <div class="field-error" id="fe-confirmPw">Passwords do not match.</div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-text">
+            <strong>Terms &amp; Conditions — FUTO E-Learn Platform</strong><br/><br/>
+            By creating an account on the FUTO E-Learn platform, you agree to the following:
+            <br/><br/>
+            <strong>1. Eligibility:</strong> This platform is exclusively for currently enrolled students, academic staff, and authorized personnel of the Federal University of Technology, Owerri (FUTO).
+            <br/><br/>
+            <strong>2. Academic Integrity:</strong> You agree not to engage in plagiarism, cheating, or any form of academic dishonesty. All submitted assignments and assessments must represent your own original work unless otherwise stated.
+            <br/><br/>
+            <strong>3. Acceptable Use:</strong> You will use this platform solely for academic and educational purposes. You will not share login credentials, distribute copyrighted materials, or engage in unauthorized activities.
+            <br/><br/>
+            <strong>4. Data Privacy:</strong> Your personal data including name, matric number, and academic records will be stored securely and used only for academic administration in accordance with FUTO's data protection policy.
+            <br/><br/>
+            <strong>5. Account Security:</strong> You are responsible for maintaining the confidentiality of your account credentials. FUTO E-Learn will never ask for your password via email.
+            <br/><br/>
+            <strong>6. Content:</strong> All course materials, lecture notes, and videos available on this platform are the intellectual property of FUTO and its academic staff and may not be reproduced or shared without authorization.
+            <br/><br/>
+            Violation of these terms may result in suspension of your account and referral to the University's disciplinary committee.
+          </div>
+
+          <label class="checkbox-row" for="termsCheck">
+            <input type="checkbox" id="termsCheck"/>
+            <div class="custom-check"></div>
+            <span class="check-label">I have read and agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a> of the FUTO E-Learn platform.</span>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-next" onclick="goStep(4)">Create Account →</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: Email Verification ── -->
+      <div class="step-panel" id="step4">
+        <div class="step-heading">
+          <div class="step-tag">Step 4 of 4</div>
+          <h2>Verify Your Email</h2>
+          <p>We've sent a 6-digit code to your email address.</p>
+        </div>
+
+        <div class="verify-notice">
+          <div class="v-icon">📬</div>
+          <h4>Check your inbox</h4>
+          <p>A verification code has been sent to <span class="email-highlight" id="displayEmail">your email</span>. Enter the 6-digit code below to confirm your account.</p>
+        </div>
+
+        <div class="otp-wrap">
+          <input class="otp-box" type="text" maxlength="1" id="o1" oninput="otpMove(this,'o2')" onkeydown="otpBack(event,'','o1')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o2" oninput="otpMove(this,'o3')" onkeydown="otpBack(event,'o1','o2')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o3" oninput="otpMove(this,'o4')" onkeydown="otpBack(event,'o2','o3')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o4" oninput="otpMove(this,'o5')" onkeydown="otpBack(event,'o3','o4')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o5" oninput="otpMove(this,'o6')" onkeydown="otpBack(event,'o4','o5')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o6" oninput="otpMove(this,null)" onkeydown="otpBack(event,'o5','o6')"/>
+        </div>
+
+        <div class="resend-row">
+          Didn't receive it? <a onclick="resendCode()">Resend code</a> · <a href="https://portal.futo.edu.ng/" target="_blank">Verify via Portal</a>
+        </div>
+
+        <br/>
+        <button class="btn-next" onclick="verifyOTP()">✓ Verify &amp; Complete Registration</button>
+        <button class="btn-back" onclick="goStep(3)" style="margin-top:12px;">← Back</button>
+      </div>
+
+      <!-- ── SUCCESS ── -->
+      <div class="step-panel" id="stepSuccess">
+        <div class="success-screen">
+          <div class="s-icon">🎓</div>
+          <h2>Account Created!</h2>
+          <p>Welcome to FUTO E-Learn! Your account has been successfully created and verified. You can now access all your courses, materials, and assignments.</p>
+          <button class="btn-next" onclick="window.location.href='login.html'" style="max-width:300px;margin:0 auto;">
+            Go to Login →
+          </button>
+          <div style="margin-top:20px;">
+            <a href="https://portal.futo.edu.ng/" target="_blank" style="font-size:0.83rem;color:var(--green-mid);text-decoration:none;font-weight:600;">
+              🔗 Also visit the FUTO Student Portal
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /form-shell -->
+  </div><!-- /right-panel -->
+</div><!-- /page-wrap -->
+
+<script>
+  const deptMap = {
+    scs: ['Computer Science', 'Information Technology', 'Cyber Security', 'Software Engineering'],
+    set: ['Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Chemical Engineering', 'Agricultural Engineering'],
+    sst: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Biochemistry'],
+    smgt: ['Project Management Technology', 'Transport Management Technology', 'Financial Management Technology'],
+    sag: ['Crop Science', 'Animal Science', 'Fisheries Technology', 'Food Science Technology'],
+    shst: ['Medical Laboratory Science', 'Nutrition & Dietetics', 'Public Health Technology'],
+    senv: ['Architecture', 'Urban & Regional Planning', 'Quantity Survey', 'Building Technology']
+  };
+
+  function populateDepts() {
+    const faculty = document.getElementById('faculty').value;
+    const deptSel = document.getElementById('dept');
+    deptSel.innerHTML = '<option value="">— Select Department —</option>';
+    if (faculty && deptMap[faculty]) {
+      deptMap[faculty].forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        deptSel.appendChild(opt);
+      });
+    }
+  }
+
+  // ── Step navigation ──
+  function goStep(n) {
+    if (n > 1 && !validateStep(n - 1)) return;
+
+    // Hide all panels
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('visible'));
+
+    if (n === 5) {
+      document.getElementById('stepSuccess').classList.add('visible');
+      updateProgress(5);
+      updateStepIndicators(5);
+      return;
+    }
+
+    document.getElementById('step' + n).classList.add('visible');
+    updateProgress(n);
+    updateStepIndicators(n);
+
+    if (n === 4) {
+      document.getElementById('displayEmail').textContent = document.getElementById('email').value || 'your email';
+    }
+  }
+
+  function updateProgress(n) {
+    ['ps1','ps2','ps3','ps4'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.classList.remove('filled','active-seg');
+      if (i + 1 < n) el.classList.add('filled');
+      else if (i + 1 === n) el.classList.add('active-seg');
+    });
+  }
+
+  function updateStepIndicators(n) {
+    for (let i = 1; i <= 4; i++) {
+      const circle = document.getElementById('sc' + i);
+      const label = document.getElementById('sl' + i);
+      circle.classList.remove('done','active','pending');
+      label.classList.remove('active-label');
+      if (i < n) { circle.classList.add('done'); circle.textContent = '✓'; }
+      else if (i === n) { circle.classList.add('active'); circle.textContent = i; label.classList.add('active-label'); }
+      else { circle.classList.add('pending'); circle.textContent = i; }
+    }
+  }
+
+  // ── Validation ──
+  function validateStep(step) {
+    if (step === 1) {
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const ph = document.getElementById('phone').value.trim();
+      let ok = true;
+      setErr('firstName', !fn); setErr('lastName', !ln);
+      setErr('email', !em || !em.includes('@')); 
+      setErr('phone', !ph || ph.length < 10);
+      if (!fn || !ln || !em || !em.includes('@') || !ph || ph.length < 10) ok = false;
+      return ok;
+    }
+    if (step === 2) {
+      const mat = document.getElementById('matric').value.trim();
+      const fac = document.getElementById('faculty').value;
+      const dep = document.getElementById('dept').value;
+      const lev = document.getElementById('level').value;
+      const ses = document.getElementById('session').value;
+      let ok = true;
+      setErr('matric', !mat); setErr('faculty', !fac); setErr('dept', !dep); setErr('level', !lev); setErr('session', !ses);
+      if (!mat || !fac || !dep || !lev || !ses) ok = false;
+      return ok;
+    }
+    if (step === 3) {
+      const pw = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPw').value;
+      const terms = document.getElementById('termsCheck').checked;
+      let ok = true;
+      setErr('password', pw.length < 8);
+      setErr('confirmPw', pw !== cpw);
+      if (pw.length < 8 || pw !== cpw) ok = false;
+      if (!terms) {
+        showBanner('err3', 'You must accept the Terms & Conditions to proceed.');
+        ok = false;
+      } else {
+        hideBanner('err3');
+      }
+      return ok;
+    }
+    return true;
+  }
+
+  function setErr(field, show) {
+    const el = document.getElementById('fe-' + field);
+    const inp = document.getElementById(field);
+    if (el) el.style.display = show ? 'block' : 'none';
+    if (inp) { inp.classList.toggle('invalid', show); }
+  }
+
+  function showBanner(id, msg) { const b = document.getElementById(id); b.textContent = msg; b.style.display = 'block'; }
+  function hideBanner(id) { const b = document.getElementById(id); if(b) b.style.display = 'none'; }
+
+  // ── Password strength ──
+  function checkStrength() {
+    const pw = document.getElementById('password').value;
+    const segs = [document.getElementById('pw1'), document.getElementById('pw2'), document.getElementById('pw3'), document.getElementById('pw4')];
+    const label = document.getElementById('pwLabel');
+    segs.forEach(s => { s.style.background = 'var(--border)'; });
+
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+    const colors = ['#e74c3c','#e67e22','#f1c40f','#2e9e4f'];
+    const labels = ['Weak','Fair','Good','Strong 💪'];
+    for (let i = 0; i < score; i++) segs[i].style.background = colors[score - 1];
+    label.textContent = score > 0 ? labels[score - 1] : 'Enter a password';
+    label.style.color = score > 0 ? colors[score - 1] : 'var(--text-muted)';
+  }
+
+  // ── OTP handling ──
+  function otpMove(el, nextId) {
+    el.classList.toggle('filled', el.value.length > 0);
+    if (el.value.length === 1 && nextId) {
+      document.getElementById(nextId).focus();
+    }
+  }
+  function otpBack(e, prevId, curId) {
+    if (e.key === 'Backspace' && !document.getElementById(curId).value && prevId) {
+      document.getElementById(prevId).focus();
+    }
+  }
+
+  function verifyOTP() {
+    const code = ['o1','o2','o3','o4','o5','o6'].map(id => document.getElementById(id).value).join('');
+    if (code.length < 6) {
+      alert('Please enter the complete 6-digit verification code.');
+      return;
+    }
+    // In production, this would call a backend. Demo: any 6-digit code works.
+    const btn = document.querySelector('#step4 .btn-next');
+    btn.textContent = 'Verifying…'; btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Verify & Complete Registration'; btn.disabled = false;
+      goStep(5);
+    }, 1400);
+  }
+
+  function resendCode() {
+    alert('📬 A new verification code has been sent to ' + (document.getElementById('email').value || 'your email') + '.');
+  }
+
+  // ── Clear field error on input ──
+  document.addEventListener('input', function(e) {
+    if (e.target.id) {
+      setErr(e.target.id, false);
+    }
+  });
+</script>
+</body>
+</html>
